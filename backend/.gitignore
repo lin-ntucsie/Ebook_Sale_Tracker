@@ -1,0 +1,25 @@
+# Environments
+.env
+.venv
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Ruff stuff:
+.ruff_cache/
+
+# Price Cache
+price_cache.json
+price_cache.json.gz
+cache/
+
+# Wordle Data
+wordle_data.csv
+
+# dev Test WebDriver
+chromedriver.exe
+
+# Cross Platform Data
+bw_data_cache.json

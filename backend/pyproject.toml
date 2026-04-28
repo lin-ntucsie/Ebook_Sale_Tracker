@@ -1,0 +1,49 @@
+[project]
+name = "kindle_bot_v2"
+version = "0.0.1"
+requires-python = ">=3.13"
+dependencies = [
+    "aiodns>=3.6.0",
+    "aiofiles>=25.1.0",
+    "beautifulsoup4>=4.14.2",
+    "discord-py>=2.6.4",
+    "dotenv>=0.9.9",
+    "pydantic>=2.12.5",
+    "requests>=2.32.5",
+    "selenium>=4.38.0",
+    "tqdm>=4.67.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W", "N", "B", "A"]
+ignore = ["E501", "I001", "F401"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+
+[tool.poe.tasks.push]
+sequence = [
+    { cmd = "scp -p ./cache/price_cache.json csie:~/yuri/bot/backend/cache/price_cache.json" },
+    { cmd = "scp -p ./cache/price_cache.json.gz csie:~/yuri/bot/backend/cache/price_cache.json.gz" },
+    { cmd = "scp -p ./cache/db_series_table.json csie:~/yuri/bot/backend/cache/db_series_table.json" },
+    { cmd = "scp -p ./cache/db_book_table.json csie:~/yuri/bot/backend/cache/db_book_table.json" },
+    { cmd = "scp -p ./cache/db_bw_info_table.json csie:~/yuri/bot/backend/cache/db_bw_info_table.json" },
+    { cmd = "scp -p ./cache/db_kobo_info_table.json csie:~/yuri/bot/backend/cache/db_kobo_info_table.json" },
+    { cmd = "scp -p ./cache/db_ebj_info_table.json csie:~/yuri/bot/backend/cache/db_ebj_info_table.json" },
+]
+
+[tool.poe.tasks.pull]
+sequence = [
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/price_cache.json ./cache/price_cache.json" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/price_cache.json.gz ./cache/price_cache.json.gz" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/db_series_table.json ./cache/db_series_table.json" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/db_book_table.json ./cache/db_book_table.json" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/db_bw_info_table.json ./cache/db_bw_info_table.json" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/db_kobo_info_table.json ./cache/db_kobo_info_table.json" },
+    { cmd = "scp -p csie:~/yuri/bot/backend/cache/db_ebj_info_table.json ./cache/db_ebj_info_table.json" },
+]
